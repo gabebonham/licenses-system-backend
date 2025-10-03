@@ -1,0 +1,23 @@
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Domain.Models
+{
+    public class Product
+    {
+        public Guid? Id { get; set; }
+        public string Name { get; set; } = null!;
+        public string WebHookToken { get; set; } = null!;
+        public string LastLinkName { get; set; } = null!;
+        public decimal Price { get; set; }
+        public int MaxVolume { get; set; }
+        public Guid ExpertId { get; set; }
+        public DateTime? CreatedAt { get; set; }
+
+        // Relações
+        public ICollection<Sale>? Sales { get; set; } = new List<Sale>();
+        public ICollection<License>? Licenses { get; set; } = new List<License>();
+        public ICollection<Expert>? Experts { get; set; } = new List<Expert>();
+    }
+}
+public record ProductPutRequest(decimal? Price, string? Name,int? MaxVolume,string? LastLinkName);
+public record ProductRequest(decimal Price, string Name,int MaxVolume,Guid ExpertId,string LastLinkName,string WebHookToken);
