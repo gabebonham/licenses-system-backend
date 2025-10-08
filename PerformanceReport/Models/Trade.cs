@@ -5,7 +5,7 @@ namespace PerformanceReport.Models
     {
         public Guid Id { get; set; }
         public int Ticket { get; set; }
-        public string Symbol { get; set; }
+        public string Symbol { get; set; } = "";
         public int Time { get; set; }
         public decimal Volume { get; set; }
         public decimal Price { get; set; }

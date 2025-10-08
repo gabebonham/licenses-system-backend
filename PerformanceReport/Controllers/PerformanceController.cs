@@ -11,7 +11,7 @@ namespace PerformanceReport.Controllers
         [HttpGet("{id:int}")]
         public ActionResult<Report> GetReportFromExpert(int id)
         {
-            return Ok(_service.GetPerformanceReportFromExpert(id);
+            return Ok(_service.GetPerformanceReportFromExpert(id));
         }
     }
 }
